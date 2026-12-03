@@ -43,9 +43,6 @@ between the night and paper themes.
 
 ![RepoExplorer walkthrough](docs/demo-walkthrough.gif)
 
-> Recorded against mocked GitHub fixtures, so no live credentials are required to reproduce the flow.
-> With `npm run dev` running, regenerate it via `node scripts/record-demo.cjs http://127.0.0.1:5173 docs/demo-walkthrough.gif`.
-
 ## Quick start
 
 **Prerequisite:** Node.js `^20.19.0` or `>=22.12.0` (Node 22 in CI), with npm.
