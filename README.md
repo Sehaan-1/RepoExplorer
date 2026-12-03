@@ -41,7 +41,7 @@ A ~20 second walkthrough of the core flow in the Horizon theme: load an organiza
 filter the virtualized repository table, open the D3 contributor network, and toggle
 between the night and paper themes.
 
-![RepoExplorer walkthrough](docs/demo-walkthrough.gif)
+[![RepoExplorer walkthrough](docs/demo-walkthrough.gif)](docs/demo-walkthrough.mp4)
 
 ## Quick start
 
