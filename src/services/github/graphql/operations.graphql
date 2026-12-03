@@ -1,0 +1,206 @@
+query OrgMetadata($login: String!) {
+  organization(login: $login) {
+    login
+    name
+    description
+    avatarUrl
+    url
+    websiteUrl
+    location
+    email
+    isVerified
+    createdAt
+    databaseId
+    publicRepositories: repositories(privacy: PUBLIC) { totalCount }
+    repositories {
+      totalCount
+    }
+  }
+  rateLimit {
+    limit
+    remaining
+    used
+    resetAt
+    cost
+  }
+}
+
+query OrgRepositories($login: String!, $first: Int!, $after: String) {
+  organization(login: $login) {
+    repositories(
+      first: $first
+      after: $after
+      orderBy: { field: UPDATED_AT, direction: DESC }
+      ownerAffiliations: [OWNER]
+    ) {
+      totalCount
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+      nodes {
+        id
+        databaseId
+        name
+        nameWithOwner
+        description
+        url
+        homepageUrl
+        isPrivate
+        isFork
+        isArchived
+        stargazerCount
+        forkCount
+        watchers {
+          totalCount
+        }
+        issues(states: [OPEN]) {
+          totalCount
+        }
+        pullRequests(states: [OPEN]) {
+          totalCount
+        }
+        primaryLanguage {
+          name
+        }
+        licenseInfo {
+          key
+          name
+          spdxId
+          url
+        }
+        createdAt
+        updatedAt
+        pushedAt
+        visibility
+        defaultBranchRef {
+          name
+        }
+      }
+    }
+  }
+  rateLimit {
+    limit
+    remaining
+    used
+    resetAt
+    cost
+  }
+}
+
+query RepoIssues($owner: String!, $name: String!, $first: Int!, $after: String) {
+  repository(owner: $owner, name: $name) {
+    issues(
+      first: $first
+      after: $after
+      orderBy: { field: CREATED_AT, direction: DESC }
+    ) {
+      totalCount
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+      nodes {
+        databaseId
+        number
+        title
+        state
+        url
+        createdAt
+        updatedAt
+        closedAt
+        author {
+          login
+          avatarUrl
+          url
+        }
+        labels(first: 20) {
+          nodes {
+            name
+          }
+        }
+        comments {
+          totalCount
+        }
+      }
+    }
+  }
+  rateLimit {
+    limit
+    remaining
+    used
+    resetAt
+    cost
+  }
+}
+
+query RepoPullRequests(
+  $owner: String!
+  $name: String!
+  $first: Int!
+  $after: String
+) {
+  repository(owner: $owner, name: $name) {
+    pullRequests(
+      first: $first
+      after: $after
+      orderBy: { field: CREATED_AT, direction: DESC }
+    ) {
+      totalCount
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+      nodes {
+        databaseId
+        number
+        title
+        state
+        url
+        createdAt
+        updatedAt
+        closedAt
+        mergedAt
+        merged
+        isDraft
+        additions
+        deletions
+        changedFiles
+        author {
+          login
+          avatarUrl
+          url
+        }
+        baseRefName
+        headRefName
+        baseRepository {
+          nameWithOwner
+        }
+        reviewDecision
+        comments {
+          totalCount
+        }
+      }
+    }
+  }
+  rateLimit {
+    limit
+    remaining
+    used
+    resetAt
+    cost
+  }
+}
+
+query ViewerRateLimit {
+  viewer {
+    login
+  }
+  rateLimit {
+    limit
+    remaining
+    used
+    resetAt
+    cost
+  }
+}
