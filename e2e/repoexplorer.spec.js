@@ -87,7 +87,7 @@ test.describe('RepoExplorer E2E (mocked GitHub API)', () => {
 
     // Toggle dark/light mode on /components
     await page.goto('/components')
-    const themeBtn = page.getByRole('button', { name: /Switch to light theme/i })
+    const themeBtn = page.getByRole('navigation').getByRole('button', { name: /Switch to light theme/i })
     await themeBtn.click()
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
   })
