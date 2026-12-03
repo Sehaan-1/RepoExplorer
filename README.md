@@ -43,6 +43,12 @@ between the night and paper themes.
 
 ![RepoExplorer walkthrough](docs/demo-walkthrough.gif)
 
+For a slower, full-product tour (1:47, 1600×1000 H.264), watch
+[demo-walkthrough.mp4](docs/demo-walkthrough.mp4): loading an organization,
+filtering and sorting repositories, opening a contributor profile, exploring the
+D3 network, loading issue/PR analytics, running a governance audit, and switching
+to the paper theme.
+
 ## Quick start
 
 **Prerequisite:** Node.js `^20.19.0` or `>=22.12.0` (Node 22 in CI), with npm.
