@@ -196,13 +196,6 @@ deterministic and token-free. `.github/workflows/ci.yml` runs typecheck, lint, V
 `vite build`, and Playwright on every push and PR to `main`. Demo assets are regenerated
 with the harness in `scripts/` (`record-demo.cjs`, `render-og.cjs`, `shoot.cjs`).
 
-## Deployment
-
-- **Vercel:** import the repository; the included [`vercel.json`](vercel.json) sets the Vite preset, `dist` output, and SPA rewrites.
-- **GitHub Pages:** `.github/workflows/deploy.yml` builds with `VITE_BASE_PATH` and publishes via `actions/deploy-pages`.
-
-Both serve the same static bundle; there is no backend to operate.
-
 ## License
 
 Licensed under the **GNU General Public License v3.0**. See [LICENSE](LICENSE) for details.
