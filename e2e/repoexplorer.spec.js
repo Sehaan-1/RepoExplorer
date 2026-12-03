@@ -63,7 +63,7 @@ test.describe('RepoExplorer E2E (mocked GitHub API)', () => {
   test('loads org, searches/sorts virtualized table, opens D3 network graph, and toggles theme', async ({ page }) => {
     await page.goto('/')
 
-    const input = page.getByPlaceholder(/Enter GitHub organization/i)
+    const input = page.getByPlaceholder(/vercel, facebook|Add another org/i)
     await input.fill('acme-org')
     await input.press('Enter')
 
@@ -83,7 +83,7 @@ test.describe('RepoExplorer E2E (mocked GitHub API)', () => {
     // Navigate to D3 Network graph
     await page.getByRole('link', { name: /Network/i }).first().click()
     await expect(page).toHaveURL(/\/network/)
-    await expect(page.locator('svg')).toBeVisible()
+    await expect(page.getByRole('img', { name: /contributor and repository network graph/i })).toBeVisible()
 
     // Toggle dark/light mode on /components
     await page.goto('/components')

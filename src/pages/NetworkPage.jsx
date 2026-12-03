@@ -375,7 +375,12 @@ export default function NetworkPage() {
       {model.allRepos?.length ? (
         <>
           <div style={{ ...C.card, padding: 0, overflow: 'hidden', position: 'relative' }}>
-            <svg ref={svgRef} style={{ width: '100%', height: 580, display: 'block', background: 'var(--bg)' }} />
+            <svg
+              ref={svgRef}
+              role="img"
+              aria-label="Contributor and repository network graph"
+              style={{ width: '100%', height: 580, display: 'block', background: 'var(--bg)' }}
+            />
 
             {eligibleReposCount === 0 && (
               <div style={{
